@@ -1061,7 +1061,7 @@ function gradeListHtml(){
     var v=parseFloat(d.records[e.k]); var g=gradeOf(e,v,d.sex);
     return '<li><span class="gun">'+(g+1)+'</span><div class="rank-main"><strong>'+esc(e.label)+' '+v+e.unit+'</strong><span>'+GRADE_NAMES[g]+' 수준입니다</span></div><span class="share">'+GRADE_NAMES[g]+'</span></li>';
   }).join('')+'</ol>';
-  html+='<p class="fine">등급은 아테네 기준 기록 수준입니다. 대학마다 만점 기준이 달라 실제 점수는 목표 대학 요강과 함께 상담에서 확인하세요.</p>';
+  html+='<p class="fine">최상 등급은 전국 체대입시 기준 최상위 배점 기록입니다. 이 5등급은 아테네에서 30년간 누적된 데이터로 만든 지표이며, 등급이 낮다고 꼭 불합격은 아닙니다. 예를 들어 제자리멀리뛰기 270cm는 이 기준으로는 부족이지만, 성균관대학교에서는 만점 기록입니다. 대학마다 만점 기준이 달라 실제 점수는 목표 대학 요강과 함께 상담에서 확인하세요.</p>';
   return html;
 }
 function matchListHtml(){
