@@ -1030,6 +1030,42 @@ function pct(share){
   var v=Math.round(share*1000)/10;
   return (v%1===0?String(Math.round(v)):v.toFixed(1))+'%';
 }
+
+function eventLevel(e,v,sex){
+  var std=LEVEL_STD[e.k][sex==='여'?'f':'m'];
+  var lower=(e.k==='shuttle10'||e.k==='shuttle20');
+  return lower?(v<=std[0]?1:(v<=std[1]?2:3)):(v>=std[0]?1:(v>=std[1]?2:3));
+}
+function matchListHtml(){
+  var d=collect();
+  var entered=EVENTS.filter(function(e){return parseFloat(d.records[e.k]);});
+  if(!entered.length) return '<p>실기 기록을 입력하면, 그 대학이 보는 종목 전체와 내 기록이 얼마나 맞는지를 보고 서울·경기 주요대학부터 보여드립니다.</p>';
+  var rows=[];
+  UNIV.forEach(function(u){
+    if(METRO.indexOf(u.u)<0) return;
+    if(String(u.events||'').indexOf('비실기')>=0) return;
+    var need=EVENTS.filter(function(e){return eventNeeded(e,u.events);});
+    if(!need.length) return;
+    var known=need.filter(function(e){return parseFloat(d.records[e.k]);});
+    if(!known.length) return;
+    var avg=known.reduce(function(a,e){return a+eventLevel(e,parseFloat(d.records[e.k]),d.sex);},0)/known.length;
+    var coverage=known.length/need.length;
+    var score=avg+(1-coverage)*0.7;
+    rows.push({u:u,need:need,known:known,score:score,tier:univTier(u)});
+  });
+  var lv=recordLevel();
+  rows.sort(function(a,b){return (a.score-b.score)||(Math.abs(a.tier-lv)-Math.abs(b.tier-lv))||(a.tier-b.tier);});
+  var shown=rows.slice(0,10);
+  var html='<ol class="rank-list">'+shown.map(function(r){
+    var tags=r.need.map(function(e){
+      var v=d.records[e.k];
+      return e.label+(v?' '+v+e.unit:' · 기록 없음');
+    }).join(' / ');
+    return '<li><span class="gun">'+esc(r.u.g)+'</span><div class="rank-main"><strong>'+esc(r.u.u)+' '+esc(r.u.d)+'</strong><span>이 대학 실기: '+esc(r.u.events)+'</span><span>내 기록: '+esc(tags)+'</span></div></li>';
+  }).join('')+'</ol>';
+  html+='<p class="fine">대학이 보는 종목 전체와 입력한 기록이 맞는 정도, 기록이 비어 있는 종목 수, 기록 수준을 함께 보고 서울·경기·인천 주요대학부터 보여드립니다. 합격 예측이 아니며 수능·내신까지 함께 봐야 합니다.</p>';
+  return html;
+}
 function rankListHtml(e){
   var rows=rankedUniv(e);
   var doing=UNIV.filter(function(u){return eventNeeded(e,u.events);}).length;
@@ -1143,18 +1179,13 @@ function runCheck(scroll){
   html+='</ul></div>';
 
   /* 2. 강점 종목별 유리한 대학 */
-  html+='<div class="result-block"><h4>2. 강점 종목별 유리한 대학 — 배점 비중 높은 순</h4>';
-  if(strengths.length){
-    if(!d.strengths.length) html+='<p>자신 있는 종목을 고르지 않아, 기록을 입력한 종목 기준으로 보여드립니다. 위에서 강점 종목을 골라 다시 확인해 보세요.</p>';
-    strengths.forEach(function(e){ html+=rankListHtml(e); });
-  }else{
-    html+='<p>위에서 자신 있는 종목을 고르거나 아는 실기 기록을 입력하면, 그 종목의 배점 비중이 높은 대학·학과를 순서대로 보여드립니다. 기록을 모르면 <a href="#free-test"><strong>무료 측정 + 전략 리포트</strong></a>부터 신청하세요.</p>';
-  }
+  html+='<div class="result-block"><h4>2. 내 기록과 종목이 맞는 서울·경기 대학</h4>';
+  html+=matchListHtml();
   html+='</div>';
 
   html+='<p style="margin-top:24px;font-weight:800">이 결과는 방향 확인용입니다. 실제 기록을 재고 목표 대학 기준으로 정리한 전략 리포트는 무료 측정에서 받아 보세요. 이 결과를 들고 오시면 이야기가 훨씬 구체해집니다.</p>';
   html+='<div class="result-cta"><a class="btn btn-kakao" target="_blank" rel="noopener" href="https://open.kakao.com/me/athenesports">무료 측정·전략 리포트 신청</a><a class="btn btn-line" href="tel:01091300896">전화로 신청 010-9130-0896</a></div>';
-  html+='<p class="fine">비중은 종목 만점이 실기 총점에서 차지하는 비율이며, 환산 반영 학과는 종목 수 기준으로 계산했습니다. 전형과 배점은 해마다 달라질 수 있으니 지원 전 공식 모집요강과 입학처 공지를 반드시 재확인하세요.</p>';
+  html+='<p class="fine">전형과 배점은 해마다 달라질 수 있으니 지원 전 공식 모집요강과 입학처 공지를 반드시 재확인하세요.</p>';
   box.innerHTML=html;
   box.classList.add('show');
   if(scroll) box.scrollIntoView({behavior:'smooth',block:'nearest'});
