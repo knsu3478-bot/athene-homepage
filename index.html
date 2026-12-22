@@ -938,12 +938,6 @@ function findTarget(t){
   var partial=UNIV.filter(function(u){return (u.u+' '+u.d).indexOf(t)>=0;});
   return partial.length===1 ? partial[0] : null;
 }
-  if(tgt){
-    hint.innerHTML='<strong>'+esc(tgt.u)+' '+esc(tgt.d)+'</strong> ('+esc(tgt.g)+'군) 실기 종목: '+esc(tgt.events||'공식 요강 확인 필요');
-  }else{
-    hint.textContent='목록에서 대학·학과를 정확히 선택해 주세요. 입력한 이름과 일치하는 학과가 없으면 종목이 표시되지 않습니다.';
-  }
-}
 
 /* 강점 종목 배점 비중: 공식 요강으로 종목별 만점이 확인된 학과만 계산 */
 var SCORE_EXCLUDE=['확인 필요','확정값 아님','비공개','미기재','고정 만점 없음','실기 없음','기초 각','응용 각'];
