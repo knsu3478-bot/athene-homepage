@@ -706,12 +706,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
           <select id="fGrade"><option>고1</option><option>고2</option><option selected>고3</option><option>N수</option></select></div>
         <div class="field"><label id="sexLabel">성별</label>
           <div class="seg" id="fSex" role="group" aria-labelledby="sexLabel"><button type="button" class="on" data-v="남">남</button><button type="button" data-v="여">여</button></div></div>
-        <div class="field"><label id="typeLabel">지원 전형</label>
-          <div class="seg" id="fType" role="group" aria-labelledby="typeLabel"><button type="button" data-v="수시">수시</button><button type="button" class="on" data-v="정시">정시</button></div></div>
-        <div class="field"><label for="fNaesin">내신 등급 (평균, 선택)</label>
-          <input id="fNaesin" type="number" step="0.01" min="1" max="9" placeholder="예: 3.50" inputmode="decimal" /></div>
-        <div class="field"><label for="fSuneung">수능 평균 등급 (선택)</label>
-          <input id="fSuneung" type="number" step="0.01" min="1" max="9" placeholder="예: 3.00" inputmode="decimal" /></div>
       </div>
 
       <div class="f-sub">자신 있는 종목 <span>— 강점을 살리는 대학·훈련 방향은 상담에서 함께 정합니다</span></div>
@@ -934,7 +928,7 @@ function collect(){
   EVENTS.forEach(function(e){var v=$('rec-'+e.k).value.trim(); if(v) rec[e.k]=v;});
   return {
     grade:$('fGrade').value, sex:segVal('fSex'), type:segVal('fType'),
-    naesin:$('fNaesin').value.trim(), suneung:$('fSuneung').value.trim(),
+    naesin:'', suneung:'',
     target:'', records:rec,
     strengths:selectedStrengths()
   };
