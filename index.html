@@ -893,7 +893,7 @@ function segInit(id){
     segSync(box);
   });
 }
-segInit('fSex'); segInit('fType');
+segInit('fSex');
 function segVal(id){var b=$(id).querySelector('button.on');return b?b.dataset.v:'';}
 
 /* record inputs */
@@ -927,8 +927,8 @@ function collect(){
   var rec={};
   EVENTS.forEach(function(e){var v=$('rec-'+e.k).value.trim(); if(v) rec[e.k]=v;});
   return {
-    grade:$('fGrade').value, sex:segVal('fSex'), type:segVal('fType'),
-    naesin:'', suneung:'',
+    grade:$('fGrade').value, sex:segVal('fSex'), type:'',
+    naesin:null.value.trim(), suneung:null.value.trim(),
     target:'', records:rec,
     strengths:selectedStrengths()
   };
@@ -1120,8 +1120,6 @@ function runCheck(scroll){
       el.setAttribute('aria-invalid','true'); if(!firstBad) firstBad=el;
     }
   }
-  checkGrade('fNaesin',d.naesin,'내신 등급');
-  checkGrade('fSuneung',d.suneung,'수능 평균 등급');
   EVENTS.forEach(function(e){
     var el=$('rec-'+e.k); el.removeAttribute('aria-invalid');
     var v=d.records[e.k];
@@ -1238,7 +1236,7 @@ $('saveBtn').addEventListener('click',function(){
 
 $('resetBtn').addEventListener('click',function(){
   $('checkForm').reset();
-  [['fSex','남'],['fType','정시']].forEach(function(pair){
+  [['fSex','남']].forEach(function(pair){
     var box=$(pair[0]);
     box.querySelectorAll('button').forEach(function(b){
       b.classList.toggle('on',b.dataset.v===pair[1]);
