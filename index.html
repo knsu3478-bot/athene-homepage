@@ -919,16 +919,14 @@ function selectedStrengths(){
 }
 
 /* target datalist */
-$('uniList').innerHTML = UNIV.map(function(u){
-  return '<option value="'+esc(u.u+' '+u.d)+'"></option>';
-}).join('');
+
 
 function collect(){
   var rec={};
   EVENTS.forEach(function(e){var v=$('rec-'+e.k).value.trim(); if(v) rec[e.k]=v;});
   return {
     grade:$('fGrade').value, sex:segVal('fSex'), type:'',
-    naesin:null.value.trim(), suneung:null.value.trim(),
+    naesin:'', suneung:'',
     target:'', records:rec,
     strengths:selectedStrengths()
   };
